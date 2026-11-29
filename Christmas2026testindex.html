@@ -1,0 +1,885 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas 2026</title>
+<meta name="description" content="Our 2026 Christmas letter, photos, and album.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   TOKENS — change these six values and the whole site re-themes
+   ============================================================ */
+:root{
+  --cream:   #FAF3E7;
+  --paper:   #F3EADA;
+  --evergreen:#1E3A2E;
+  --berry:   #A63446;
+  --berry-dark:#7C2536;
+  --gold:    #C9A24B;
+  --ice:     #A8D8F0;
+  --ink:     #2B2A25;
+  --ink-soft:#5C574C;
+  --line:    rgba(43,42,37,0.14);
+  --radius:  14px;
+  --player-h: 104px;
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --font-label:'Space Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--player-h) + 18px);
+  background-image:radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--berry); }
+:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-head{
+  max-width:720px;
+  margin:0 auto;
+  padding:56px 24px 12px;
+  text-align:center;
+}
+.eyebrow{
+  font-family:var(--font-label);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--berry);
+  margin:0 0 10px;
+}
+.site-head h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(40px, 9vw, 76px);
+  line-height:.95;
+  margin:0;
+  color:var(--evergreen);
+}
+.site-head p.tagline{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:500;
+  font-size:19px;
+  color:var(--ink-soft);
+  margin:14px 0 0;
+}
+.cover-hero{
+  width:min(260px, 60vw);
+  aspect-ratio:1;
+  margin:0 auto 22px;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 18px 30px -14px rgba(30,29,25,0.45), 0 1px 0 var(--line);
+  border:1px solid var(--line);
+}
+.cover-hero img{ width:100%; height:100%; object-fit:cover; }
+
+/* ============================================================
+   NAV DOCK — stacked pills on desktop, chip row on mobile
+   ============================================================ */
+.dock{
+  position:fixed;
+  top:50%;
+  right:22px;
+  transform:translateY(-50%);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  z-index:20;
+}
+.dock button{
+  font-family:var(--font-body);
+  font-weight:600;
+  font-size:14px;
+  border:none;
+  border-radius:999px;
+  padding:12px 20px 12px 16px;
+  display:flex;
+  align-items:center;
+  gap:9px;
+  cursor:pointer;
+  color:var(--cream);
+  box-shadow:0 2px 0 rgba(0,0,0,0.12);
+  transition:transform .15s ease, box-shadow .15s ease;
+  white-space:nowrap;
+}
+.dock button:hover{ transform:translateX(-3px); }
+.dock button:active{ transform:translateX(-1px) scale(.98); }
+.dock button .dot{
+  width:7px; height:7px; border-radius:50%;
+  background:currentColor; opacity:0; flex:none;
+}
+.dock button[aria-current="true"] .dot{ opacity:1; background:var(--cream); }
+.dock button[data-target="letter"]{ background:var(--evergreen); }
+.dock button[data-target="photos"]{ background:var(--berry); }
+.dock button[data-target="archive"]{ background:var(--gold); color:var(--evergreen); }
+.dock button[data-target="archive"] .dot{ background:var(--evergreen); }
+.dock button[data-target="game"]{ background:var(--ice); color:var(--evergreen); }
+.dock button[data-target="game"] .dot{ background:var(--evergreen); }
+
+@media (max-width:760px){
+  .dock{
+    position:static;
+    transform:none;
+    flex-direction:row;
+    justify-content:center;
+    flex-wrap:wrap;
+    max-width:520px;
+    margin:20px auto 0;
+    padding:0 20px;
+  }
+  .dock button{ font-size:13px; padding:10px 16px; }
+}
+
+/* ============================================================
+   MAIN / VIEWS
+   ============================================================ */
+main{ max-width:680px; margin:44px auto 0; padding:0 24px; }
+.view[hidden]{ display:none; }
+.view{ animation:rise .35s ease both; }
+@keyframes rise{ from{ opacity:0; transform:translateY(8px);} to{opacity:1; transform:none;} }
+@media (prefers-reduced-motion: reduce){ .view{ animation:none; } }
+
+/* --- Letter --- */
+.letter{
+  background:var(--paper);
+  border-radius:var(--radius);
+  padding:clamp(28px,5vw,52px);
+  border:1px solid var(--line);
+}
+.letter h2{
+  font-family:var(--font-display);
+  font-weight:500;
+  font-style:italic;
+  font-size:26px;
+  color:var(--evergreen);
+  margin-top:0;
+}
+.letter p{ margin:0 0 18px; color:var(--ink); }
+.letter p.signoff{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-size:20px;
+  color:var(--evergreen);
+  margin-top:30px;
+}
+.songs-link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-label); font-size:12px; letter-spacing:.04em;
+  color:var(--evergreen); text-decoration:none;
+  border:1px solid var(--evergreen); border-radius:999px;
+  padding:9px 16px;
+}
+.songs-link:hover{ background:var(--evergreen); color:var(--cream); }
+.letter .placeholder-note{
+  font-family:var(--font-label);
+  font-size:12px;
+  color:var(--berry);
+  background:rgba(166,52,70,0.08);
+  border:1px dashed var(--berry);
+  border-radius:8px;
+  padding:10px 14px;
+  margin-bottom:26px;
+}
+
+/* --- Photos --- */
+.photos-head{ margin-bottom:22px; }
+.photos-head h2{ font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--evergreen); margin:0 0 6px; }
+.photos-head p{ color:var(--ink-soft); font-size:14px; margin:0; }
+
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill, minmax(140px,1fr));
+  gap:12px;
+}
+figure.photo{
+  margin:0;
+  position:relative;
+  border-radius:10px;
+  overflow:hidden;
+  background:var(--evergreen);
+  aspect-ratio:1;
+  cursor:pointer;
+  border:1px solid var(--line);
+}
+figure.photo img{ width:100%; height:100%; object-fit:cover; display:block; }
+figure.photo figcaption{
+  font-family:var(--font-body);
+  font-size:12px;
+  font-weight:500;
+  color:#fff;
+  padding:8px 10px 7px;
+  background:linear-gradient(to top, rgba(30,58,46,0.92), rgba(30,58,46,0));
+}
+/* mobile / touch: caption always visible, pinned to bottom */
+figure.photo figcaption{
+  position:absolute; left:0; right:0; bottom:0;
+}
+/* desktop hover devices: caption hidden until hover/focus */
+@media (hover:hover) and (pointer:fine){
+  figure.photo figcaption{
+    transform:translateY(100%);
+    transition:transform .18s ease;
+  }
+  figure.photo:hover figcaption,
+  figure.photo:focus-visible figcaption{ transform:none; }
+}
+
+/* --- Lightbox --- */
+.lightbox{
+  position:fixed; inset:0; z-index:50;
+  background:rgba(30,29,25,0.92);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+}
+.lightbox[hidden]{ display:none; }
+.lightbox img{ max-width:min(880px,92vw); max-height:72vh; border-radius:8px; }
+.lightbox figcaption{
+  color:var(--cream); font-family:var(--font-body); font-size:14px;
+  text-align:center; margin-top:14px; max-width:640px;
+}
+.lightbox-frame{ display:flex; flex-direction:column; align-items:center; }
+.lightbox-controls{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between;
+  padding:0 14px; pointer-events:none;
+}
+.lightbox-controls button{ pointer-events:auto; }
+.lb-btn{
+  background:rgba(250,243,231,0.12); color:var(--cream); border:1px solid rgba(250,243,231,0.35);
+  border-radius:50%; width:44px; height:44px; font-size:20px; cursor:pointer;
+}
+.lb-close{
+  position:absolute; top:18px; right:22px; pointer-events:auto;
+}
+
+/* --- Game --- */
+#view-game{ scroll-margin-top:14px; }
+.game-head h2{ font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--evergreen); margin:0 0 6px; }
+.game-head p{ color:var(--ink-soft); font-size:14px; margin:0 0 18px; }
+.game-frame{
+  display:block; width:100%;
+  height:min(720px, calc(100vh - var(--player-h) - 146px));
+  height:min(720px, calc(100svh - var(--player-h) - 146px));
+  min-height:300px;
+  border:0; border-radius:var(--radius);
+  background:#0b1a2e;
+}
+
+/* --- Archive --- */
+.archive-head h2{ font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--evergreen); margin:0 0 6px; }
+.archive-head p{ color:var(--ink-soft); font-size:14px; margin:0 0 24px; }
+.archive-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:2px; }
+.archive-list li{ border-bottom:1px solid var(--line); }
+.archive-list a{
+  display:flex; align-items:center; gap:16px;
+  text-decoration:none; color:var(--ink); padding:10px 6px;
+}
+.archive-thumb{
+  flex:none; width:56px; height:56px; border-radius:6px; object-fit:cover;
+  background:var(--paper); border:1px solid var(--line);
+}
+.archive-text{ flex:1; min-width:0; display:flex; flex-direction:column; }
+.archive-sub-head{
+  font-family:var(--font-display); font-weight:500; font-size:20px; color:var(--evergreen);
+  margin:36px 0 6px;
+}
+.archive-list a:hover{ color:var(--berry); }
+.archive-year{ font-family:var(--font-display); font-weight:600; font-size:22px; line-height:1.2; color:var(--evergreen); }
+.archive-list a:hover .archive-year{ color:var(--berry); }
+.archive-note{ font-family:var(--font-label); font-size:12px; color:var(--ink-soft); }
+.archive-arrow{ font-size:18px; color:var(--gold); }
+
+/* ============================================================
+   PLAYER — fixed ticket-stub dock at the bottom
+   ============================================================ */
+.player{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  height:var(--player-h);
+  background:var(--evergreen);
+  color:var(--cream);
+  border-top:1px solid rgba(250,243,231,0.15);
+  display:flex; flex-wrap:wrap; align-items:center; align-content:center; gap:8px 12px;
+  padding:0 16px;
+  mask-image:radial-gradient(circle 7px at 0 0, transparent 98%, black 100%),
+             radial-gradient(circle 7px at 100% 0, transparent 98%, black 100%);
+}
+.player .disc{
+  flex:none; width:46px; height:46px; border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  animation:spin 3s linear infinite; animation-play-state:paused;
+  position:relative;
+}
+.player .disc img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.player .disc::after{
+  content:'';
+  position:absolute; inset:0; margin:auto;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--evergreen); border:1px solid var(--gold);
+}
+.player.is-playing .disc{ animation-play-state:running; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .player .disc{ animation:none; } }
+
+.player button.playpause{
+  flex:none; width:44px; height:44px; border-radius:50%;
+  background:var(--berry); color:var(--cream); border:none; cursor:pointer;
+  font-size:16px; display:flex; align-items:center; justify-content:center;
+}
+.player button.playpause:hover{ background:var(--berry-dark); }
+.player .skip{
+  flex:none; width:36px; height:36px; border-radius:50%; padding:0;
+  background:transparent; color:var(--cream); border:1px solid rgba(250,243,231,0.3);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.player .skip:hover{ border-color:var(--gold); color:var(--gold); }
+.player .skip[hidden]{ display:none; }
+
+.player .meta{ flex:1 1 0; min-width:0; }
+.player .track-title{
+  font-family:var(--font-display); font-style:italic; font-size:15px; line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player .track-sub{
+  font-family:var(--font-label); font-size:10px; color:var(--gold); letter-spacing:.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.player .seek-wrap{ order:5; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; }
+.player .time{ font-family:var(--font-label); font-size:11px; color:var(--gold); min-width:40px; flex:none; }
+.player .time.end{ text-align:right; }
+.player .seek-track{ position:relative; flex:1; height:22px; display:flex; align-items:center; min-width:0; }
+.player input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:22px; margin:0;
+  background:transparent; cursor:pointer; --pct:0%;
+}
+.player input[type=range]::-webkit-slider-runnable-track{
+  height:4px; border-radius:99px;
+  background:linear-gradient(to right, var(--gold) var(--pct), rgba(250,243,231,0.25) var(--pct));
+}
+.player input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:14px; height:14px; margin-top:-5px; border-radius:50%;
+  background:var(--gold); border:2px solid var(--evergreen);
+}
+.player input[type=range]::-moz-range-track{ height:4px; border-radius:99px; background:rgba(250,243,231,0.25); }
+.player input[type=range]::-moz-range-progress{ height:4px; border-radius:99px; background:var(--gold); }
+.player input[type=range]::-moz-range-thumb{
+  width:14px; height:14px; border-radius:50%; background:var(--gold); border:2px solid var(--evergreen);
+}
+.seek-ticks{ position:absolute; left:7px; right:7px; top:0; bottom:0; pointer-events:none; }
+.seek-ticks span{
+  position:absolute; top:50%; width:1px; height:10px; transform:translateY(-50%);
+  background:rgba(250,243,231,0.6);
+}
+.player .dl{
+  flex:none; font-family:var(--font-label); font-size:11px; color:var(--cream);
+  text-decoration:none; border:1px solid rgba(250,243,231,0.35); border-radius:8px;
+  padding:8px 10px; display:none;
+}
+.player .dl:hover{ border-color:var(--gold); color:var(--gold); }
+
+@media (min-width:620px){
+  :root{ --player-h:84px; }
+  .player{ flex-wrap:nowrap; gap:14px; padding:0 18px; }
+  .player .meta{ flex:none; width:200px; }
+  .player .seek-wrap{ order:0; flex:1 1 0; }
+  .player .dl{ display:block; }
+}
+
+</style>
+</head>
+<body>
+
+<header class="site-head">
+  <p class="eyebrow">When the power of love overcomes the love of power, the world will know peace. - Jimi Hendrix</p>
+  <div class="cover-hero">
+    <img id="hero-cover-img" src="" alt="This year's album cover art">
+  </div>
+  <h1>Feliz&nbsp;Navidad</h1>
+  <p class="tagline">Merry Christmas 2026!</p>
+</header>
+
+<nav class="dock" aria-label="Site sections">
+  <button type="button" data-target="letter" aria-current="true"><span class="dot"></span>Letter</button>
+  <button type="button" data-target="photos"><span class="dot"></span>Photos</button>
+  <button type="button" data-target="archive"><span class="dot"></span>Archive</button>
+  <button type="button" data-target="game"><span class="dot"></span>Game</button>
+</nav>
+
+<main>
+
+  <!-- ===================== LETTER VIEW ===================== -->
+  <section id="view-letter" class="view">
+    <div class="letter">
+
+      <h2>Dear friends and family,</h2>
+      <p>The letter goes here.</p>
+      <p class="signoff">Happy New Year,<br>Brad &amp; Rachel</p>
+      <p><a class="songs-link"
+      href="https://brad-t5810.tail03aaba.ts.net/TrackLists/Brad_and_Rachel_Christmas_2026tracks.csv"
+      download="Christmas-2026-songs.csv"
+      target="_blank" rel="noopener">&#8595; Song notes (CSV)</a></p>
+    </div>
+  </section>
+
+  <!-- ===================== PHOTOS VIEW ===================== -->
+  <section id="view-photos" class="view" hidden>
+    <div class="photos-head">
+      <h2>2026 in pictures</h2>
+      <p>Tap or hover a photo for the caption. Tap to open it larger.</p>
+    </div>
+    <div class="grid" id="photo-grid"></div>
+  </section>
+
+  <!-- ===================== GAME VIEW ===================== -->
+  <section id="view-game" class="view" hidden>
+    <div class="game-head">
+      <h2>Catch the presents</h2>
+      <p>Move with a finger, mouse, or arrow keys. The music keeps playing.</p>
+    </div>
+    <iframe class="game-frame" id="game-frame" title="Catch the Presents game" data-src="https://brad-t5810.tail03aaba.ts.net/2026catch-the-presents.html"></iframe>
+  </section>
+
+  <!-- ===================== ARCHIVE VIEW ===================== -->
+  <section id="view-archive" class="view" hidden>
+    <div class="archive-head">
+      <h2>The ghost of Christmas past</h2>
+      <p>Tap a cover to open that year's album. New additions this year are the 2011 and 2012 mixes.</p>
+    </div>
+    <ul class="archive-list" id="archive-list"></ul>
+    <h3 class="archive-sub-head">Sick of Christmas music?</h3>
+    <ul class="archive-list" id="extras-list"></ul>
+  </section>
+
+</main>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-controls">
+    <button class="lb-btn" id="lb-prev" aria-label="Previous photo">&#8249;</button>
+    <button class="lb-btn" id="lb-next" aria-label="Next photo">&#8250;</button>
+  </div>
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+  <div class="lightbox-frame">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-caption"></figcaption>
+  </div>
+</div>
+
+<!-- ===================== PLAYER ===================== -->
+<footer class="player" id="player">
+  <div class="disc" aria-hidden="true"><img id="player-cover-img" src="" alt=""></div>
+  <button class="skip" id="prev" aria-label="Previous song"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="2.5" height="12"/><path d="M16 3v12L6 9z"/></svg></button>
+  <button class="playpause" id="playpause" aria-label="Play">&#9658;</button>
+  <button class="skip" id="next" aria-label="Next song"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 3v12l10-6z"/><rect x="13.5" y="3" width="2.5" height="12"/></svg></button>
+  <div class="meta">
+    <div class="track-title" id="track-title">Christmas 2026</div>
+    <div class="track-sub" id="track-sub">Full album</div>
+  </div>
+  <div class="seek-wrap">
+    <span class="time" id="time-current">0:00</span>
+    <div class="seek-track">
+      <input type="range" id="seek" value="0" min="0" max="100" step="0.1" aria-label="Seek">
+      <div class="seek-ticks" id="seek-ticks" aria-hidden="true"></div>
+    </div>
+    <span class="time end" id="time-total">0:00</span>
+  </div>
+  <a class="dl" id="download-link" href="#" download target="_blank" rel="noopener">Download</a>
+  <audio id="audio" preload="metadata" src="https://brad-t5810.tail03aaba.ts.net/Brad_and_Rachel_Christmas_2026ds.mp3"></audio>
+</footer>
+
+<script>
+/* ============================================================
+   COVER ART
+   Update these two paths each year. They can point to the same
+   file, or to two different crops/images if you want the big
+   hero shot and the small player thumbnail to differ.
+   Both are square crops.
+   ============================================================ */
+   var MEDIA = 'https://brad-t5810.tail03aaba.ts.net/';   // keep the trailing slash; use '' to load files from next to index.html
+
+var HERO_COVER   = MEDIA + '2026cover.gif';
+var HERO_STILL   = MEDIA + '2026cover-still.jpg';
+var PLAYER_COVER = MEDIA + '2026cover-player.jpg';
+
+var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('hero-cover-img').src = reduceMotion ? HERO_STILL : HERO_COVER;
+document.getElementById('player-cover-img').src = PLAYER_COVER;
+
+/* ============================================================
+   VIEW SWITCHING — this is what keeps the audio playing.
+   Clicking a nav button never reloads the page; it just shows
+   a different <section>. The <audio> element lives outside all
+   of them, in the fixed player, so it's never removed or reset.
+   ============================================================ */
+(function(){
+  var buttons = document.querySelectorAll('.dock button');
+  var views = { letter:'#view-letter', photos:'#view-photos', archive:'#view-archive', game:'#view-game' };
+  var gameFrame = document.getElementById('game-frame');
+
+  function showView(name){
+    if(name === 'game' && !gameFrame.getAttribute('src')){
+      gameFrame.setAttribute('src', gameFrame.dataset.src);
+    }
+    Object.keys(views).forEach(function(key){
+      document.querySelector(views[key]).hidden = (key !== name);
+    });
+    buttons.forEach(function(btn){
+      btn.setAttribute('aria-current', btn.dataset.target === name ? 'true' : 'false');
+    });
+    history.replaceState(null, '', '#' + name);
+    if(name === 'game'){
+      // bring the whole playfield above the player bar so nothing needs scrolling
+      document.querySelector(views.game).scrollIntoView();
+    }
+  }
+
+  buttons.forEach(function(btn){
+    btn.addEventListener('click', function(){ showView(btn.dataset.target); });
+  });
+
+  var initial = (location.hash || '#letter').slice(1);
+  if(!views[initial]) initial = 'letter';
+  showView(initial);
+})();
+
+/* ============================================================
+   PHOTO DATA
+   Replace this array each year. id/src/caption per photo.
+   Swap the src for real files, e.g. "photos/2026/01.jpg"
+   ============================================================ */
+var PHOTOS = [
+  {src: MEDIA + 'photos/2026/2026_01.jpg', caption: 'Celebrated Rachel\'s birhtday in March with friends Jacob, Joan and Mike in Southern California.'},
+    {src: MEDIA + 'photos/2026/2026_02.jpg', caption: 'Thanks to Joan and Jacob for their hospitality! The weather in Encinitas was perfect in March.'},
+      {src: MEDIA + 'photos/2026/2026_03.jpg', caption: 'On our way to the Big Idea Theater in Sacramento, Rachel finds her spot.'},
+        {src: MEDIA + 'photos/2026/2026_04.jpg', caption: 'A nice trip to San Francisco in April to catch a Giants game.'},
+          {src: MEDIA + 'photos/2026/2026_05.jpg', caption: 'Easter in our back yard with the family. Nice to hang out with Shelly and Tom before they moved to Florida!'},
+            {src: MEDIA + 'photos/2026/2026_06.jpg', caption: 'Brad and his friend Dennis back in SF for a Giants game in May. It was the first long-ish trip in our recently purchased EV'},
+                        {src: MEDIA + 'photos/2026/2026_06B.jpg', caption: 'Went to a lot of baseball games in 2026. The A\'s play in West Sacramento in a minor league stadium. There isn\'t a bad seat in the house.'},
+              {src: MEDIA + 'photos/2026/2026_07.jpg', caption: 'We got on our paddle boards as much as possible this year, but not as much as we wanted. Here Rachel enjoys the calm waters of Lake Solano.'},
+                {src: MEDIA + 'photos/2026/2026_08.jpg', caption: 'Among the many great shows we saw in 2026 was Dave Alvin and Jimmy Dale Gilmore. Music legends!'},
+                  {src: MEDIA + 'photos/2026/2026_09.jpg', caption: 'Our cat Sammy enjoying some supervised time in the back yard.'},
+  {src: MEDIA + 'photos/2026/2026_10.jpg', caption: 'Rachel got to meet Stomper at an A\'s game.'},
+    {src: MEDIA + 'photos/2026/2026_11.jpg', caption: 'Spent a week camping at Yosemite at the end of July.'},
+      {src: MEDIA + 'photos/2026/2026_12.jpg', caption: 'Lucky to camp with many friends at Yosemite.  Here Rachel is with Greg, Holly, Patty and Micah in front of El Capitan'},
+ 
+        {src: MEDIA + 'photos/2026/2026_14.jpg', caption: 'Went to the Redwoods in August for Julia and Jonathan\'s wedding (Brad works with Julia). While there, Rachel befriended a large tree.'},
+                {src: MEDIA + 'photos/2026/2026_15.jpg', caption: 'The trees were big enough to drive your car through, but it seemed a bit too narrow for the Tesla, and so we opted to walk through.'},
+                        {src: MEDIA + 'photos/2026/2026_16.jpg', caption: 'The Sasquatch live in Northern California. Rachel made some new friends up there.'},
+                                {src: MEDIA + 'photos/2026/2026_17.jpg', caption: 'Did we mention that we went to a lot of baseball games this year? Here we are with friends Rick, Janis and Jessica.'},
+                                                                {src: MEDIA + 'photos/2026/2026_18.jpg', caption: 'Hosted our own Oktoberfest this year. Rachel made awesome pretzels while Brad brewed a special beer for the occasion.'},
+                                                                                                {src: MEDIA + 'photos/2026/2026_19.jpg', caption: 'Rachel dressed as Lydia for Halloween. Brad didn\'t really bother to dress up at all.'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_20.jpg', caption: 'Our friend David invited us to go crabbing in Tomales Bay in November. Found out we love yellow rock crab!'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_21.jpg', caption: 'Brad shared a kayak with friend Janis (left), while Rachel shared a kayak with David (back of photo - peeing)'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_22.jpg', caption: 'Had a fest of all the crabs we caught at David and Alice\'s place.'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_23.jpg', caption: 'In November we first visited the West side of Pinnacles National Park.'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_24.jpg', caption: 'We then went over to Monterey for some time near the ocean.'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_25.jpg', caption: 'The weather cooperated and the coast was beautiful. Got some nice hikes in at Garrapata State Park.'},
+                                                                                                                                {src: MEDIA + 'photos/2026/2026_26.jpg', caption: 'We went to the Monterey Aquarium, but actually saw quite a lot of wildlife in the wild such as seals, otters, pelicans, deer and woodpeckers.'},
+{src: MEDIA + 'photos/2026/2026_27.jpg', caption: 'Rachel being cool at the coast.'},
+{src: MEDIA + 'photos/2026/2026_28.jpg', caption: 'Back in Pinnacles, this time the more popular East side.'},
+{src: MEDIA + 'photos/2026/2026_29.jpg', caption: 'Rachel hiking through a cave in Pinnacles.'},
+{src: MEDIA + 'photos/2026/2026_30.jpg', caption: 'Brad is contemplating a new hairdresser.'},
+{src: MEDIA + 'photos/2026/2026_31.jpg', caption: 'Just before Thanksgiving we visited the San Juan Bautista state historic park and the missionary there. It dates to 1797, which if we were still in Vienna would feel relatively new.'}
+
+  // ...one line per photo
+];
+/* ============================================================
+   PHOTO GRID + LIGHTBOX
+   ============================================================ */
+(function(){
+  var grid = document.getElementById('photo-grid');
+  PHOTOS.forEach(function(p, i){
+    var fig = document.createElement('figure');
+    fig.className = 'photo';
+    fig.tabIndex = 0;
+    fig.innerHTML = '<img src="'+p.src+'" alt="" loading="lazy"><figcaption>'+p.caption+'</figcaption>';
+    fig.addEventListener('click', function(){ openLightbox(i); });
+    fig.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openLightbox(i); } });
+    grid.appendChild(fig);
+  });
+
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-caption');
+  var current = 0;
+
+  function openLightbox(i){
+    current = i;
+    render();
+    lb.hidden = false;
+    document.getElementById('lb-close').focus();
+  }
+  function render(){
+    lbImg.src = PHOTOS[current].src;
+    lbCap.textContent = PHOTOS[current].caption;
+  }
+  function closeLightbox(){ lb.hidden = true; }
+  function next(){ current = (current + 1) % PHOTOS.length; render(); }
+  function prev(){ current = (current - 1 + PHOTOS.length) % PHOTOS.length; render(); }
+
+  document.getElementById('lb-close').addEventListener('click', closeLightbox);
+  document.getElementById('lb-next').addEventListener('click', next);
+  document.getElementById('lb-prev').addEventListener('click', prev);
+  lb.addEventListener('click', function(e){ if(e.target === lb) closeLightbox(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') closeLightbox();
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+  });
+
+  var touchStartX = null;
+  lb.addEventListener('touchstart', function(e){ touchStartX = e.touches[0].clientX; });
+  lb.addEventListener('touchend', function(e){
+    if(touchStartX === null) return;
+    var dx = e.changedTouches[0].clientX - touchStartX;
+    if(dx > 40) prev();
+    if(dx < -40) next();
+    touchStartX = null;
+  });
+})();
+
+/* ============================================================
+   ARCHIVE DATA — add a line each year
+   ============================================================ */
+var ARCHIVE = [
+  {title:'2025', href:'Christmas2025.html', img:'Chr25_Cover.jpg',          note:'Last year'},
+  {title:'2024', href:'Christmas2024.html', img:'output.gif',               note:''},
+  {title:'2023', href:'Christmas2023.html', img:'Christmas2023Cover.png',   note:''},
+  {title:'2022', href:'Christmas2022.html', img:'Christmas2022Cover.png',   note:''},
+  {title:'2021', href:'Christmas2021.html', img:'Christmas2021Cover.png',   note:''},
+  {title:'2020', href:'Christmas2020.html', img:'Christmas2020Cover.png',   note:''},
+  {title:'2019', href:'Christmas2019.html', img:'Christmas2019_cover.png',  note:''},
+  {title:'2018', href:'Christmas2018.html', img:'Christmas2018Cover.png',   note:''},
+  {title:'2011', href:'Christmas2011.html', img:MEDIA + 'Christmas2011cover.png', note:''},
+  {title:'2010', href:'Christmas2010.html', img:'Christmas2010Cover.png',   note:''},
+  {title:'2009', href:'Christmas2009.html', img:'Christmas2009Cover.png',   note:''},
+  {title:'2008', href:'Christmas2008.html', img:'Christmas2008Cover.png',   note:''},
+  {title:'2007', href:'Christmas2007.html', img:'Christmas2007Cover.png',   note:''},
+  {title:'2006', href:'Christmas2006.html', img:'Christmas2006Cover.png',   note:''},
+  {title:'2005', href:'Christmas2005.html', img:'Christmas2005Cover.png',   note:''},
+  {title:'2004', href:'Christmas2004.html', img:'Christmas2004Cover.png',   note:''},
+  {title:'2003', href:'Christmas2003.html', img:'Christmas2003Cover.png',   note:''},
+  {title:'2002', href:'Christmas2002.html', img:'Christmas2002cover.png',   note:'Where the archive begins'}
+];
+var EXTRAS = [
+  {title:'August 2020', href:'Aug2020.html',   img:'CaliforniaCapture.png', note:'Something different'},
+  {title:'The movie',   href:'movie1.html',    img:'Amovie.png',            note:'Something different'}
+];
+function renderArchive(listId, items){
+  var list = document.getElementById(listId);
+  items.forEach(function(a){
+    var li = document.createElement('li');
+    var link = document.createElement('a');
+    link.href = a.href;
+    var img = document.createElement('img');
+    img.className = 'archive-thumb';
+    img.src = a.img;
+    img.alt = '';
+    img.width = 56; img.height = 56;
+    img.loading = 'lazy'; img.decoding = 'async';
+    var text = document.createElement('span');
+    text.className = 'archive-text';
+    var year = document.createElement('span');
+    year.className = 'archive-year';
+    year.textContent = a.title;
+    text.appendChild(year);
+    if(a.note){
+      var note = document.createElement('span');
+      note.className = 'archive-note';
+      note.textContent = a.note;
+      text.appendChild(note);
+    }
+    var arrow = document.createElement('span');
+    arrow.className = 'archive-arrow';
+    arrow.innerHTML = '&#8594;';
+    link.appendChild(img); link.appendChild(text); link.appendChild(arrow);
+    li.appendChild(link);
+    list.appendChild(li);
+  });
+}
+renderArchive('archive-list', ARCHIVE);
+renderArchive('extras-list', EXTRAS);
+
+/* ============================================================
+   TRACK LIST — generated from your .cue file. Do not edit by hand;
+   run:  python3 cue_to_tracks.py YOUR.cue YOUR.chapters.vtt --inject index.html
+   ============================================================ */
+/* TRACKS-BEGIN (generated by cue_to_tracks.py) */
+var MIX_DURATION = 3670.09;
+var TRACKS = [
+  {title:"Simple Gifts", artist:"Mountain Man", start:0.0},
+  {title:"Deck Us All With Boston Charlie", artist:"Lambert, Hendricks & Ross", start:75.81},
+  {title:"Essential Oil", artist:"Red One", start:271.79},
+  {title:"Snow Is Falling In Manhattan", artist:"Karl Blau", start:294.32},
+  {title:"Violets For Your Furs", artist:"Stacey Kent", start:647.69},
+  {title:"When It Snows In Texas", artist:"Chaparelle, Sierra Ferrell", start:994.53},
+  {title:"Wrapping", artist:"Red One", start:1164.65},
+  {title:"Jingle Bells", artist:"Dianne Reeves", start:1182.04},
+  {title:"Greensleeves", artist:"John Coltrane", start:1314.43},
+  {title:"Santa Lost A Ho", artist:"The Christmas Jug Band", start:1544.95},
+  {title:"Need Us Now", artist:"Red One", start:1734.75},
+  {title:"Is It Far To Bethlehem?", artist:"Kacey & Clayton", start:1795.29},
+  {title:"Baby Jesus Is Nobody's Baby Now", artist:"Julia Jacklin", start:1999.37},
+  {title:"Hard Candy Christmas", artist:"Dolly Parton", start:2218.16},
+  {title:"Ribbons", artist:"Red One", start:2439.31},
+  {title:"Santa Baby", artist:"Nathaniel Rateliff & The Night Sweats", start:2453.07},
+  {title:"Heat Miser", artist:"Carla Jimenez, George Salazar", start:2656.09},
+  {title:"Mele Kalikimaka", artist:"Raiatea Helm, Leo Kupa", start:2885.11},
+  {title:"Christmas Cheer", artist:"Red One", start:3077.36},
+  {title:"Have Yourself A Merry Little Christmas", artist:"Lars Edegran And His Santa Claus Revelers, Topsy Chapman", start:3108.36},
+  {title:"Do Better", artist:"Red One", start:3403.12},
+  {title:"Get Together", artist:"Dave Alvin, Jimmie Dale Gilmore", start:3432.28}
+];
+/* TRACKS-END */
+
+/* ============================================================
+   AUDIO PLAYER
+   ============================================================ */
+(function(){
+  var audio = document.getElementById('audio');
+  var player = document.getElementById('player');
+  var btn = document.getElementById('playpause');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var seek = document.getElementById('seek');
+  var ticksEl = document.getElementById('seek-ticks');
+  var curEl = document.getElementById('time-current');
+  var totEl = document.getElementById('time-total');
+  var titleEl = document.getElementById('track-title');
+  var subEl = document.getElementById('track-sub');
+  var dl = document.getElementById('download-link');
+  dl.href = audio.src;
+
+  var hasTracks = (typeof TRACKS !== 'undefined') && TRACKS.length > 0;
+  var duration = (typeof MIX_DURATION !== 'undefined' && MIX_DURATION) ? MIX_DURATION : 0;
+  var cur = -1;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = Math.floor(s%60);
+    return (h ? h + ':' + (m<10?'0':'') + m : m) + ':' + (sec<10?'0':'') + sec;
+  }
+  function setPct(){
+    var max = parseFloat(seek.max) || 1;
+    seek.style.setProperty('--pct', (parseFloat(seek.value) / max * 100) + '%');
+  }
+  function buildTicks(){
+    ticksEl.innerHTML = '';
+    if(!hasTracks || !duration) return;
+    TRACKS.forEach(function(t, i){
+      if(i === 0) return;
+      var span = document.createElement('span');
+      span.style.left = (t.start / duration * 100) + '%';
+      ticksEl.appendChild(span);
+    });
+  }
+  function setDuration(d){
+    if(!d || !isFinite(d)) return;
+    duration = d;
+    seek.max = d;
+    totEl.textContent = fmt(d);
+    buildTicks();
+    setPct();
+  }
+  function trackAt(t){
+    var k = 0;
+    for(var i = 0; i < TRACKS.length; i++){ if(t >= TRACKS[i].start - 0.05) k = i; }
+    return k;
+  }
+  function showTrack(k){
+    if(k === cur) return;
+    cur = k;
+    var t = TRACKS[k];
+    titleEl.textContent = t.title;
+    subEl.textContent = (t.artist ? t.artist + ' \u00b7 ' : '') + 'Song ' + (k + 1) + ' of ' + TRACKS.length;
+    if('mediaSession' in navigator && window.MediaMetadata){
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: t.title, artist: t.artist || '', album: document.title,
+          artwork: [{ src: new URL(HERO_STILL, location.href).href, sizes: '520x520', type: 'image/jpeg' }]
+        });
+      }catch(e){}
+    }
+  }
+  function update(){
+    var t = audio.currentTime || 0;
+    if(!seek.matches(':active')){ seek.value = t; }
+    setPct();
+    curEl.textContent = fmt(t);
+    if(hasTracks) showTrack(trackAt(t));
+  }
+  function go(k){
+    k = Math.max(0, Math.min(TRACKS.length - 1, k));
+    audio.currentTime = TRACKS[k].start + 0.01;
+    update();
+  }
+  function prevTrack(){
+    var k = trackAt(audio.currentTime || 0);
+    go((audio.currentTime - TRACKS[k].start > 3) ? k : k - 1);
+  }
+  function nextTrack(){ go(trackAt(audio.currentTime || 0) + 1); }
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){
+    btn.innerHTML = '&#10073;&#10073;';
+    btn.setAttribute('aria-label','Pause');
+    player.classList.add('is-playing');
+  });
+  audio.addEventListener('pause', function(){
+    btn.innerHTML = '&#9658;';
+    btn.setAttribute('aria-label','Play');
+    player.classList.remove('is-playing');
+  });
+  audio.addEventListener('loadedmetadata', function(){ setDuration(audio.duration); update(); });
+  audio.addEventListener('timeupdate', update);
+  seek.addEventListener('input', function(){ audio.currentTime = parseFloat(seek.value); update(); });
+
+  if(hasTracks){
+    prevBtn.addEventListener('click', prevTrack);
+    nextBtn.addEventListener('click', nextTrack);
+    if('mediaSession' in navigator){
+      var ms = navigator.mediaSession;
+      try{
+        ms.setActionHandler('play', function(){ audio.play(); });
+        ms.setActionHandler('pause', function(){ audio.pause(); });
+        ms.setActionHandler('previoustrack', prevTrack);
+        ms.setActionHandler('nexttrack', nextTrack);
+        ms.setActionHandler('seekto', function(d){ if(d && d.seekTime != null){ audio.currentTime = d.seekTime; update(); } });
+      }catch(e){}
+    }
+  } else {
+    prevBtn.hidden = true;
+    nextBtn.hidden = true;
+  }
+
+  setDuration(duration);
+  update();
+})();
+</script>
+
+</body>
+</html>
