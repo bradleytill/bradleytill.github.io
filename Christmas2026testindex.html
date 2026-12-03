@@ -523,7 +523,13 @@ var HERO_STILL   = MEDIA + '2026cover-still.jpg';
 var PLAYER_COVER = MEDIA + '2026cover-player.jpg';
 
 var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-document.getElementById('hero-cover-img').src = reduceMotion ? HERO_STILL : HERO_COVER;
+var heroImg = document.getElementById('hero-cover-img');
+heroImg.src = HERO_STILL;
+if(!reduceMotion){
+  var big = new Image();
+  big.onload = function(){ heroImg.src = HERO_COVER; };
+  big.src = HERO_COVER;
+}
 document.getElementById('player-cover-img').src = PLAYER_COVER;
 
 /* ============================================================
@@ -613,7 +619,8 @@ var PHOTOS = [
     var fig = document.createElement('figure');
     fig.className = 'photo';
     fig.tabIndex = 0;
-    fig.innerHTML = '<img src="'+p.src+'" alt="" loading="lazy"><figcaption>'+p.caption+'</figcaption>';
+    function thumb(src){ return src.replace(/[^\/]+$/, function(f){ return 'thumbs/' + f; }); }
+     fig.innerHTML = '<img src="'+thumb(p.src)+'" alt="" loading="lazy"><figcaption>'+p.caption+'</figcaption>';
     fig.addEventListener('click', function(){ openLightbox(i); });
     fig.addEventListener('keydown', function(e){ if(e.key==='Enter' || e.key===' '){ e.preventDefault(); openLightbox(i); } });
     grid.appendChild(fig);
