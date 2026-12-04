@@ -1,0 +1,634 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Christmas 2013</title>
+<meta name="description" content="Our Christmas 2013 album, letter, and CD art.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,500&family=Inter:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+
+/* ============================================================
+   TOKENS — change these six values and the whole site re-themes  Cream is background evergreed is the text and the cd bar
+   ============================================================ */
+:root{
+  --cream:   #0c5b1e;
+  --paper:   #F3EADA;
+  --evergreen:#bb3f00;
+  --berry:  #6fb2ef;
+  --berry-dark:#7C2536;
+  --gold:    #C9A24B;
+  --ice:     #A8D8F0;
+  --ink:     #2B2A25;
+  --ink-soft:#5C574C;
+  --line:    rgba(43,42,37,0.14);
+  --radius:  14px;
+  --player-h: 104px;
+  --font-display:'Fraunces', Georgia, serif;
+  --font-body:'Inter', -apple-system, sans-serif;
+  --font-label:'Space Mono', monospace;
+}
+
+*{ box-sizing:border-box; }
+html{ scroll-behavior:smooth; }
+body{
+  margin:0;
+  background:var(--cream);
+  color:var(--ink);
+  font-family:var(--font-body);
+  line-height:1.6;
+  -webkit-font-smoothing:antialiased;
+  padding-bottom:calc(var(--player-h) + 18px);
+  background-image:radial-gradient(var(--line) 1px, transparent 1px);
+  background-size:22px 22px;
+}
+img{ max-width:100%; display:block; }
+a{ color:var(--berry); }
+:focus-visible{ outline:3px solid var(--gold); outline-offset:2px; }
+
+/* ============================================================
+   HEADER
+   ============================================================ */
+.site-head{
+  max-width:720px;
+  margin:0 auto;
+  padding:56px 24px 12px;
+  text-align:center;
+}
+.eyebrow{
+  font-family:var(--font-label);
+  font-size:12px;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+  color:var(--berry);
+  margin:0 0 10px;
+}
+.site-head h1{
+  font-family:var(--font-display);
+  font-weight:600;
+  font-size:clamp(40px, 9vw, 76px);
+  line-height:.95;
+  margin:0;
+  color:var(--evergreen);
+}
+.site-head p.tagline{
+  font-family:var(--font-display);
+  font-style:italic;
+  font-weight:500;
+  font-size:19px;
+  color:var(--ink-soft);
+  margin:14px 0 0;
+}
+.cover-hero{
+  width:min(260px, 60vw);
+  aspect-ratio:1;
+  margin:0 auto 22px;
+  border-radius:6px;
+  overflow:hidden;
+  box-shadow:0 18px 30px -14px rgba(30,29,25,0.45), 0 1px 0 var(--line);
+  border:1px solid var(--line);
+}
+.cover-hero img{ width:100%; height:100%; object-fit:cover; }
+
+.songs-link{
+  display:inline-flex; align-items:center; gap:8px;
+  font-family:var(--font-label); font-size:12px; letter-spacing:.04em;
+  color:var(--evergreen); text-decoration:none;
+  border:1px solid var(--evergreen); border-radius:999px;
+  padding:9px 16px;
+}
+.songs-link:hover{ background:var(--evergreen); color:var(--cream); }
+/* --- Lightbox --- */
+.lightbox{
+  position:fixed; inset:0; z-index:50;
+  background:rgba(30,29,25,0.92);
+  display:flex; align-items:center; justify-content:center;
+  padding:24px;
+}
+.lightbox[hidden]{ display:none; }
+.lightbox img{ max-width:min(880px,92vw); max-height:72vh; border-radius:8px; }
+.lightbox figcaption{
+  color:var(--cream); font-family:var(--font-body); font-size:14px;
+  text-align:center; margin-top:14px; max-width:640px;
+}
+.lightbox-frame{ display:flex; flex-direction:column; align-items:center; }
+.lightbox-controls{
+  position:absolute; inset:0; display:flex; align-items:center; justify-content:space-between;
+  padding:0 14px; pointer-events:none;
+}
+.lightbox-controls button{ pointer-events:auto; }
+.lb-btn{
+  background:rgba(250,243,231,0.12); color:var(--cream); border:1px solid rgba(250,243,231,0.35);
+  border-radius:50%; width:44px; height:44px; font-size:20px; cursor:pointer;
+}
+.lb-close{
+  position:absolute; top:18px; right:22px; pointer-events:auto;
+}
+
+
+/* ============================================================
+   ARCHIVE PAGE LAYOUT
+   ============================================================ */
+.topnav{
+  max-width:720px; margin:0 auto; padding:18px 24px 0;
+  display:flex; gap:10px; flex-wrap:wrap; justify-content:center;
+}
+.topnav a{
+  font-family:var(--font-body); font-weight:600; font-size:13px; text-decoration:none;
+  border-radius:999px; padding:9px 16px; color:var(--evergreen);
+  border:1px solid var(--evergreen);
+}
+.topnav a:hover{ background:var(--evergreen); color:var(--cream); }
+.site-head{ padding-top:26px; }
+.cover-hero{ width:min(300px, 72vw); aspect-ratio:auto; cursor:pointer; }
+.cover-hero img{ height:auto; object-fit:contain; }
+.intro{
+  max-width:680px; margin:36px auto 0; padding:0 24px;
+}
+.intro .card{
+  background:var(--paper); border-radius:var(--radius); border:1px solid var(--line);
+  padding:clamp(24px,5vw,44px);
+}
+.intro p{ margin:0 0 18px; }
+.intro p:last-child{ margin-bottom:0; }
+.intro .songs-row{ margin-top:22px; }
+.pieces{ max-width:1000px; margin:44px auto 0; padding:0 24px; }
+.pieces h2{ font-family:var(--font-display); font-weight:500; font-size:26px; color:var(--evergreen); margin:0 0 6px; }
+.pieces p.hint{ color:var(--ink-soft); font-size:14px; margin:0 0 18px; }
+.pieces-grid{ display:grid; grid-template-columns:1fr; gap:16px; }
+@media (min-width:760px){ .pieces-grid{ grid-template-columns:1fr 1fr; } }
+.piece{
+  margin:0; border-radius:10px; overflow:hidden; cursor:pointer;
+  border:1px solid var(--line); background:var(--paper);
+  box-shadow:0 10px 24px -16px rgba(30,29,25,0.45);
+}
+.piece img{ width:100%; height:auto; display:block; }
+.piece figcaption{
+  font-family:var(--font-label); font-size:12px; color:var(--ink-soft); padding:10px 14px;
+}
+.lb-full{ color:var(--gold); font-family:var(--font-label); font-size:12px; margin-top:8px; }
+
+/* ============================================================
+   PLAYER — fixed ticket-stub dock at the bottom
+   ============================================================ */
+.player{
+  position:fixed; left:0; right:0; bottom:0; z-index:30;
+  height:var(--player-h);
+  background:var(--evergreen);
+  color:var(--cream);
+  border-top:1px solid rgba(250,243,231,0.15);
+  display:flex; flex-wrap:wrap; align-items:center; align-content:center; gap:8px 12px;
+  padding:0 16px;
+  mask-image:radial-gradient(circle 7px at 0 0, transparent 98%, black 100%),
+             radial-gradient(circle 7px at 100% 0, transparent 98%, black 100%);
+}
+.player .disc{
+  flex:none; width:46px; height:46px; border-radius:50%;
+  overflow:hidden;
+  border:2px solid var(--gold);
+  animation:spin 3s linear infinite; animation-play-state:paused;
+  position:relative;
+}
+.player .disc img{
+  width:100%; height:100%; object-fit:cover; display:block;
+}
+.player .disc::after{
+  content:'';
+  position:absolute; inset:0; margin:auto;
+  width:8px; height:8px; border-radius:50%;
+  background:var(--evergreen); border:1px solid var(--gold);
+}
+.player.is-playing .disc{ animation-play-state:running; }
+@keyframes spin{ to{ transform:rotate(360deg); } }
+@media (prefers-reduced-motion: reduce){ .player .disc{ animation:none; } }
+
+.player button.playpause{
+  flex:none; width:44px; height:44px; border-radius:50%;
+  background:var(--berry); color:var(--cream); border:none; cursor:pointer;
+  font-size:16px; display:flex; align-items:center; justify-content:center;
+}
+.player button.playpause:hover{ background:var(--berry-dark); }
+.player .skip{
+  flex:none; width:36px; height:36px; border-radius:50%; padding:0;
+  background:transparent; color:var(--cream); border:1px solid rgba(250,243,231,0.3);
+  cursor:pointer; display:flex; align-items:center; justify-content:center;
+}
+.player .skip:hover{ border-color:var(--gold); color:var(--gold); }
+.player .skip[hidden]{ display:none; }
+
+.player .meta{ flex:1 1 0; min-width:0; }
+.player .track-title{
+  font-family:var(--font-display); font-style:italic; font-size:15px; line-height:1.25;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+.player .track-sub{
+  font-family:var(--font-label); font-size:10px; color:var(--gold); letter-spacing:.02em;
+  white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+}
+
+.player .seek-wrap{ order:5; flex:1 1 100%; display:flex; align-items:center; gap:10px; min-width:0; }
+.player .time{ font-family:var(--font-label); font-size:11px; color:var(--gold); min-width:40px; flex:none; }
+.player .time.end{ text-align:right; }
+.player .seek-track{ position:relative; flex:1; height:22px; display:flex; align-items:center; min-width:0; }
+.player input[type=range]{
+  -webkit-appearance:none; appearance:none; width:100%; height:22px; margin:0;
+  background:transparent; cursor:pointer; --pct:0%;
+}
+.player input[type=range]::-webkit-slider-runnable-track{
+  height:4px; border-radius:99px;
+  background:linear-gradient(to right, var(--gold) var(--pct), rgba(250,243,231,0.25) var(--pct));
+}
+.player input[type=range]::-webkit-slider-thumb{
+  -webkit-appearance:none; width:14px; height:14px; margin-top:-5px; border-radius:50%;
+  background:var(--gold); border:2px solid var(--evergreen);
+}
+.player input[type=range]::-moz-range-track{ height:4px; border-radius:99px; background:rgba(250,243,231,0.25); }
+.player input[type=range]::-moz-range-progress{ height:4px; border-radius:99px; background:var(--gold); }
+.player input[type=range]::-moz-range-thumb{
+  width:14px; height:14px; border-radius:50%; background:var(--gold); border:2px solid var(--evergreen);
+}
+.seek-ticks{ position:absolute; left:7px; right:7px; top:0; bottom:0; pointer-events:none; }
+.seek-ticks span{
+  position:absolute; top:50%; width:1px; height:10px; transform:translateY(-50%);
+  background:rgba(250,243,231,0.6);
+}
+.player .dl{
+  flex:none; font-family:var(--font-label); font-size:11px; color:var(--cream);
+  text-decoration:none; border:1px solid rgba(250,243,231,0.35); border-radius:8px;
+  padding:8px 10px; display:none;
+}
+.player .dl:hover{ border-color:var(--gold); color:var(--gold); }
+
+@media (min-width:620px){
+  :root{ --player-h:84px; }
+  .player{ flex-wrap:nowrap; gap:14px; padding:0 18px; }
+  .player .meta{ flex:none; width:200px; }
+  .player .seek-wrap{ order:0; flex:1 1 0; }
+  .player .dl{ display:block; }
+}
+
+
+/* --- Falling snow --- */
+#snow{ position:fixed; inset:0; width:100%; height:100%; z-index:5; pointer-events:none; }
+</style>
+</head>
+<body>
+
+<canvas id="snow" aria-hidden="true"></canvas>
+
+<nav class="topnav" aria-label="Site">
+  <a href="index.html#archive">&larr; All albums</a>
+  <a href="index.html">Home</a>
+</nav>
+
+<header class="site-head">
+  <p class="eyebrow">Christmas album &middot; Vienna</p>
+  <div class="cover-hero" id="cover-hero" role="button" tabindex="0" aria-label="Open the 2013 CD art larger">
+    <img id="hero-cover-img" src="" alt="2013 CD art: Rachel sledding in Hugo Wolf Park">
+  </div>
+  <h1>Christmas&nbsp;2013</h1>
+</header>
+
+<section class="intro">
+  <div class="card">
+    <p>2013 was another year of being settled in Vienna. One of the photos shows us just after a big dragon boat race (check out Brad&rsquo;s crazy hair!). The CD photo is of Rachel sledding in Hugo Wolf Park, a few blocks from our apartment. For some reason we decided we needed a toboggan and were happy to see enough snow in our neighborhood to use it!</p>
+    <p>In the letter we mention commissioning our friend Erik to make an art car. You can see how this all worked out by watching the movie &ldquo;The blurred crusade&rdquo; in the <a href="index.html#archive">archive section</a>.</p>
+    <p class="songs-row"><a class="songs-link" id="csv-link" href="#" target="_blank" rel="noopener">&#8595; Song information (CSV)</a></p>
+  </div>
+</section>
+
+<section class="pieces">
+  <h2>The letter</h2>
+  <p class="hint">Tap a page to read it larger.</p>
+  <div class="pieces-grid">
+    <figure class="piece" data-index="0" tabindex="0">
+      <img id="img-letter-front" src="" alt="Christmas letter 2013, outside" width="600" height="780" loading="lazy">
+      <figcaption>Outside</figcaption>
+    </figure>
+    <figure class="piece" data-index="1" tabindex="0">
+      <img id="img-letter-inside" src="" alt="Christmas letter 2013, inside" width="600" height="780" loading="lazy">
+      <figcaption>Inside</figcaption>
+    </figure>
+  </div>
+</section>
+
+<!-- ===================== LIGHTBOX ===================== -->
+<div class="lightbox" id="lightbox" hidden>
+  <div class="lightbox-controls">
+    <button class="lb-btn" id="lb-prev" aria-label="Previous image">&#8249;</button>
+    <button class="lb-btn" id="lb-next" aria-label="Next image">&#8250;</button>
+  </div>
+  <button class="lb-btn lb-close" id="lb-close" aria-label="Close">&times;</button>
+  <div class="lightbox-frame">
+    <img id="lb-img" src="" alt="">
+    <figcaption id="lb-caption"></figcaption>
+    <a class="lb-full" id="lb-full" href="#" target="_blank" rel="noopener">Open full size in a new tab</a>
+  </div>
+</div>
+
+<!-- ===================== PLAYER ===================== -->
+<footer class="player" id="player">
+  <div class="disc" aria-hidden="true"><img id="player-cover-img" src="" alt=""></div>
+  <button class="skip" id="prev" aria-label="Previous song"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><rect x="2" y="3" width="2.5" height="12"/><path d="M16 3v12L6 9z"/></svg></button>
+  <button class="playpause" id="playpause" aria-label="Play">&#9658;</button>
+  <button class="skip" id="next" aria-label="Next song"><svg width="16" height="16" viewBox="0 0 18 18" fill="currentColor" aria-hidden="true"><path d="M2 3v12l10-6z"/><rect x="13.5" y="3" width="2.5" height="12"/></svg></button>
+  <div class="meta">
+    <div class="track-title" id="track-title">Christmas 2013</div>
+    <div class="track-sub" id="track-sub">Brad &amp; Rachel &middot; Full album</div>
+  </div>
+  <div class="seek-wrap">
+    <span class="time" id="time-current">0:00</span>
+    <div class="seek-track">
+      <input type="range" id="seek" value="0" min="0" max="100" step="0.1" aria-label="Seek">
+      <div class="seek-ticks" id="seek-ticks" aria-hidden="true"></div>
+    </div>
+    <span class="time end" id="time-total">0:00</span>
+  </div>
+  <a class="dl" id="download-link" href="#" download target="_blank" rel="noopener">Download</a>
+  <audio id="audio" preload="metadata"></audio>
+</footer>
+
+<script>
+/* ============================================================
+   FALLING SNOW — set SNOW_ON to false to turn it off.
+   Respects "reduce motion" settings and pauses when the tab is hidden.
+   ============================================================ */
+var SNOW_ON = true;
+(function(){
+  if(!SNOW_ON) return;
+  if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var cv = document.getElementById('snow');
+  var ctx = cv.getContext('2d');
+  var W, H, flakes = [], running = true;
+  function size(){
+    var dpr = window.devicePixelRatio || 1;
+    W = window.innerWidth; H = window.innerHeight;
+    cv.width = W * dpr; cv.height = H * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    var n = Math.round(Math.min(180, Math.max(40, W * H / 12000)));
+    while(flakes.length < n) flakes.push(make(true));
+    flakes.length = n;
+  }
+  function make(anywhere){
+    return {
+      x: Math.random() * W,
+      y: anywhere ? Math.random() * H : -10,
+      r: 1.2 + Math.random() * 3.2,
+      v: 0.4 + Math.random() * 1.1,
+      drift: Math.random() * Math.PI * 2,
+      a: 0.45 + Math.random() * 0.5
+    };
+  }
+  function frame(){
+    if(!running) return;
+    ctx.clearRect(0, 0, W, H);
+    for(var i = 0; i < flakes.length; i++){
+      var f = flakes[i];
+      f.y += f.v * (0.6 + f.r / 4);
+      f.drift += 0.01;
+      f.x += Math.sin(f.drift) * 0.5;
+      if(f.y > H + 10 || f.x < -10 || f.x > W + 10){ flakes[i] = make(false); flakes[i].x = Math.random() * W; continue; }
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(255,255,255,' + f.a + ')';
+      ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx.fill();
+    }
+    requestAnimationFrame(frame);
+  }
+  document.addEventListener('visibilitychange', function(){
+    running = !document.hidden;
+    if(running) requestAnimationFrame(frame);
+  });
+  window.addEventListener('resize', size);
+  size();
+  requestAnimationFrame(frame);
+})();
+
+/* ============================================================
+   WHERE THE FILES LIVE — change MEDIA to '' to load from next to this page.
+   ============================================================ */
+var MEDIA = 'https://brad-t5810.tail03aaba.ts.net/';
+var AUDIO_FILE  = MEDIA + 'Brad_and_Rachel_Christmas_2013ds.mp3';
+var CSV_FILE    = MEDIA + 'Christmas2013tracks.csv';
+var LETTER_FRONT  = MEDIA + 'ChristmasLetter2013.jpg';
+var LETTER_INSIDE = MEDIA + 'Christmas2013_Letter_Inside.jpg';
+var COVER_ART     = MEDIA + 'Christmas2013CDart.jpg';
+
+var IMAGES = [
+  {src: LETTER_FRONT,  caption: 'Christmas letter 2013, outside'},
+  {src: LETTER_INSIDE, caption: 'Christmas letter 2013, inside'},
+  {src: COVER_ART,     caption: 'The 2013 CD art: Rachel sledding in Hugo Wolf Park'}
+];
+
+document.getElementById('audio').src = AUDIO_FILE;
+document.getElementById('csv-link').href = CSV_FILE;
+document.getElementById('hero-cover-img').src = COVER_ART;
+document.getElementById('player-cover-img').src = COVER_ART;
+document.getElementById('img-letter-front').src = LETTER_FRONT;
+document.getElementById('img-letter-inside').src = LETTER_INSIDE;
+
+/* ============================================================
+   IMAGE VIEWER (all three pictures, with arrows / swipe / keys)
+   ============================================================ */
+(function(){
+  var lb = document.getElementById('lightbox');
+  var lbImg = document.getElementById('lb-img');
+  var lbCap = document.getElementById('lb-caption');
+  var lbFull = document.getElementById('lb-full');
+  var current = 0;
+
+  function render(){
+    lbImg.src = IMAGES[current].src;
+    lbImg.alt = IMAGES[current].caption;
+    lbCap.textContent = IMAGES[current].caption;
+    lbFull.href = IMAGES[current].src;
+  }
+  function open(i){ current = i; render(); lb.hidden = false; document.getElementById('lb-close').focus(); }
+  function close(){ lb.hidden = true; }
+  function next(){ current = (current + 1) % IMAGES.length; render(); }
+  function prev(){ current = (current - 1 + IMAGES.length) % IMAGES.length; render(); }
+
+  document.querySelectorAll('.piece').forEach(function(el){
+    el.addEventListener('click', function(){ open(parseInt(el.dataset.index, 10)); });
+    el.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(parseInt(el.dataset.index, 10)); } });
+  });
+  var hero = document.getElementById('cover-hero');
+  hero.addEventListener('click', function(){ open(2); });
+  hero.addEventListener('keydown', function(e){ if(e.key === 'Enter' || e.key === ' '){ e.preventDefault(); open(2); } });
+
+  document.getElementById('lb-close').addEventListener('click', close);
+  document.getElementById('lb-next').addEventListener('click', next);
+  document.getElementById('lb-prev').addEventListener('click', prev);
+  lb.addEventListener('click', function(e){ if(e.target === lb) close(); });
+  document.addEventListener('keydown', function(e){
+    if(lb.hidden) return;
+    if(e.key === 'Escape') close();
+    if(e.key === 'ArrowRight') next();
+    if(e.key === 'ArrowLeft') prev();
+  });
+  var startX = null;
+  lb.addEventListener('touchstart', function(e){ startX = e.touches[0].clientX; });
+  lb.addEventListener('touchend', function(e){
+    if(startX === null) return;
+    var dx = e.changedTouches[0].clientX - startX;
+    if(dx > 60) prev();
+    if(dx < -60) next();
+    startX = null;
+  });
+})();
+
+/* ============================================================
+   TRACK LIST — optional. Leave empty and the player works as a plain
+   play/seek bar. To add song names, prev/next and tick marks, run:
+   python3 cue_to_tracks.py YOUR.cue YOUR.chapters.vtt --inject Christmas2013.html
+   ============================================================ */
+/* TRACKS-BEGIN */
+var MIX_DURATION = 0;
+var TRACKS = [];
+/* TRACKS-END */
+
+/* ============================================================
+   AUDIO PLAYER
+   ============================================================ */
+(function(){
+  var audio = document.getElementById('audio');
+  var player = document.getElementById('player');
+  var btn = document.getElementById('playpause');
+  var prevBtn = document.getElementById('prev');
+  var nextBtn = document.getElementById('next');
+  var seek = document.getElementById('seek');
+  var ticksEl = document.getElementById('seek-ticks');
+  var curEl = document.getElementById('time-current');
+  var totEl = document.getElementById('time-total');
+  var titleEl = document.getElementById('track-title');
+  var subEl = document.getElementById('track-sub');
+  var dl = document.getElementById('download-link');
+  dl.href = audio.src;
+
+  var hasTracks = (typeof TRACKS !== 'undefined') && TRACKS.length > 0;
+  var duration = (typeof MIX_DURATION !== 'undefined' && MIX_DURATION) ? MIX_DURATION : 0;
+  var cur = -1;
+
+  function fmt(s){
+    if(!isFinite(s) || s < 0) s = 0;
+    var h = Math.floor(s/3600), m = Math.floor(s%3600/60), sec = Math.floor(s%60);
+    return (h ? h + ':' + (m<10?'0':'') + m : m) + ':' + (sec<10?'0':'') + sec;
+  }
+  function setPct(){
+    var max = parseFloat(seek.max) || 1;
+    seek.style.setProperty('--pct', (parseFloat(seek.value) / max * 100) + '%');
+  }
+  function buildTicks(){
+    ticksEl.innerHTML = '';
+    if(!hasTracks || !duration) return;
+    TRACKS.forEach(function(t, i){
+      if(i === 0) return;
+      var span = document.createElement('span');
+      span.style.left = (t.start / duration * 100) + '%';
+      ticksEl.appendChild(span);
+    });
+  }
+  function setDuration(d){
+    if(!d || !isFinite(d)) return;
+    duration = d;
+    seek.max = d;
+    totEl.textContent = fmt(d);
+    buildTicks();
+    setPct();
+  }
+  function trackAt(t){
+    var k = 0;
+    for(var i = 0; i < TRACKS.length; i++){ if(t >= TRACKS[i].start - 0.05) k = i; }
+    return k;
+  }
+  function showTrack(k){
+    if(k === cur) return;
+    cur = k;
+    var t = TRACKS[k];
+    titleEl.textContent = t.title;
+    subEl.textContent = (t.artist ? t.artist + ' \u00b7 ' : '') + 'Song ' + (k + 1) + ' of ' + TRACKS.length;
+    if('mediaSession' in navigator && window.MediaMetadata){
+      try{
+        navigator.mediaSession.metadata = new MediaMetadata({
+          title: t.title, artist: t.artist || '', album: document.title,
+          artwork: [{ src: new URL(COVER_ART, location.href).href, sizes: '512x512', type: 'image/jpeg' }]
+        });
+      }catch(e){}
+    }
+  }
+  function update(){
+    var t = audio.currentTime || 0;
+    if(!seek.matches(':active')){ seek.value = t; }
+    setPct();
+    curEl.textContent = fmt(t);
+    if(hasTracks) showTrack(trackAt(t));
+  }
+  function go(k){
+    k = Math.max(0, Math.min(TRACKS.length - 1, k));
+    audio.currentTime = TRACKS[k].start + 0.01;
+    update();
+  }
+  function prevTrack(){
+    var k = trackAt(audio.currentTime || 0);
+    go((audio.currentTime - TRACKS[k].start > 3) ? k : k - 1);
+  }
+  function nextTrack(){ go(trackAt(audio.currentTime || 0) + 1); }
+
+  btn.addEventListener('click', function(){
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){
+    btn.innerHTML = '&#10073;&#10073;';
+    btn.setAttribute('aria-label','Pause');
+    player.classList.add('is-playing');
+  });
+  audio.addEventListener('pause', function(){
+    btn.innerHTML = '&#9658;';
+    btn.setAttribute('aria-label','Play');
+    player.classList.remove('is-playing');
+  });
+  audio.addEventListener('loadedmetadata', function(){ setDuration(audio.duration); update(); });
+  audio.addEventListener('timeupdate', update);
+  seek.addEventListener('input', function(){ audio.currentTime = parseFloat(seek.value); update(); });
+
+  if(hasTracks){
+    prevBtn.addEventListener('click', prevTrack);
+    nextBtn.addEventListener('click', nextTrack);
+    if('mediaSession' in navigator){
+      var ms = navigator.mediaSession;
+      try{
+        ms.setActionHandler('play', function(){ audio.play(); });
+        ms.setActionHandler('pause', function(){ audio.pause(); });
+        ms.setActionHandler('previoustrack', prevTrack);
+        ms.setActionHandler('nexttrack', nextTrack);
+        ms.setActionHandler('seekto', function(d){ if(d && d.seekTime != null){ audio.currentTime = d.seekTime; update(); } });
+      }catch(e){}
+    }
+  } else {
+    prevBtn.hidden = true;
+    nextBtn.hidden = true;
+    if('mediaSession' in navigator){
+      var ms2 = navigator.mediaSession;
+      try{
+        if(window.MediaMetadata){
+          ms2.metadata = new MediaMetadata({
+            title: titleEl.textContent, artist: 'Brad & Rachel', album: document.title,
+            artwork: [{ src: new URL(COVER_ART, location.href).href, sizes: '512x512', type: 'image/jpeg' }]
+          });
+        }
+        ms2.setActionHandler('play', function(){ audio.play(); });
+        ms2.setActionHandler('pause', function(){ audio.pause(); });
+        ms2.setActionHandler('seekto', function(d){ if(d && d.seekTime != null){ audio.currentTime = d.seekTime; update(); } });
+      }catch(e){}
+    }
+  }
+
+  setDuration(duration);
+  update();
+})();
+</script>
+
+</body>
+</html>
